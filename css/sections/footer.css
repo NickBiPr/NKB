@@ -1,0 +1,133 @@
+/* Footer - one-page site */
+
+.footer {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.footer-logo {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .footer-logo:hover {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+}
+
+@media (hover: none) {
+    .footer-logo {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+    }
+}
+
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-link {
+    font-family: 'Exo 2', 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .footer-link:hover {
+        color: #fff;
+    }
+}
+
+@media (hover: none) {
+    .footer-link {
+        color: rgba(255, 255, 255, 0.85);
+    }
+}
+
+.footer-copy {
+    font-family: 'Exo 2', 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.05em;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .footer {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .footer {
+        padding: 2rem 1rem;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.25rem;
+    }
+
+    .footer-logo {
+        font-size: 1.35rem;
+    }
+
+    .footer-nav {
+        gap: 1.5rem;
+    }
+
+    .footer-link {
+        font-size: 0.85rem;
+    }
+
+    .footer-copy {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .footer-logo {
+        font-size: 1.2rem;
+    }
+
+    .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .footer-copy {
+        font-size: 0.75rem;
+    }
+}

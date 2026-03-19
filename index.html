@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKB</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+</head>
+
+<body>
+    <div class="page-stars" id="pageStars"></div>
+    <div class="he-nav-overlay" id="navOverlay" aria-hidden="true"></div>
+    <header class="header">
+        <div class="he-container">
+            <a href="#hero" class="he-logo">NKB</a>
+            <nav class="he-nav" id="heNav">
+                <ul class="he-nav-list">
+                    <li class="he-nav-item">
+                        <a href="#hero" class="he-nav-link" data-i18n="nav.home">Home</a>
+                    </li>
+                    <li class="he-nav-item">
+                        <a href="#people" class="he-nav-link" data-i18n="nav.about">About Us</a>
+                    </li>
+                    <li class="he-nav-item">
+                        <a href="#contacts" class="he-nav-link" data-i18n="nav.contacts">Contact Us</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="he-right">
+                <button type="button" class="he-btn he-btn-lang" id="langBtn" title="Switch language" aria-label="Switch language">
+                    <span class="he-btn-lang-text" data-i18n="lang.short">EN</span>
+                </button>
+                <button type="button" class="he-burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+                    <span class="he-burger-line"></span>
+                    <span class="he-burger-line"></span>
+                    <span class="he-burger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero.title">Welcome to NKB</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">by Nkwe</p>
+        </div>
+    </section>
+
+    <section id="people" class="people">
+        <div class="people-container">
+            <h2 class="people-title" data-i18n="people.title">Genius People</h2>
+            <p class="people-subtitle" data-i18n="people.subtitle">Our team is the best in the world</p>
+            <ul class="people-list">
+                <li class="people-item">
+                    <img src="./imgs/person.jpg" alt="people" class="people-img">
+                    <h3 class="people-name">Bombini</h3>
+                </li>
+                <li class="people-item">
+                    <img src="./imgs/person2.jpg" alt="people" class="people-img">
+                    <h3 class="people-name">Kimpinitiao</h3>
+                </li>
+                <li class="people-item">
+                    <img src="./imgs/person3.jpg" alt="people" class="people-img">
+                    <h3 class="people-name">Nkwe</h3>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+        <div class="contacts-container">
+            <h2 class="contacts-title" data-i18n="contacts.title">Contacts</h2>
+            <p class="contacts-subtitle" data-i18n="contacts.subtitle">Get in touch with our team</p>
+            <ul class="contacts-list">
+                <li class="contacts-item contacts-item--blue">
+                    <img src="./imgs/person.jpg" alt="Bombini" class="contacts-avatar">
+                    <h3 class="contacts-name">Bombini</h3>
+                    <div class="contacts-links">
+                        <a href="https://t.me/hikn_pop" target="_blank" rel="noopener" class="contacts-link" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span data-i18n="contacts.telegram">Telegram</span>
+                        </a>
+                        <div class="contacts-discord">
+                            <i class="fa-brands fa-discord"></i>
+                            <span>bombini.2</span>
+                        </div>
+                    </div>
+                </li>
+                <li class="contacts-item contacts-item--peach">
+                    <img src="./imgs/person2.jpg" alt="Kimpinitiao" class="contacts-avatar">
+                    <h3 class="contacts-name">Kimpinitiao</h3>
+                    <div class="contacts-links">
+                        <a href="https://t.me/Pasha_ltm" target="_blank" rel="noopener" class="contacts-link" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span data-i18n="contacts.telegram">Telegram</span>
+                        </a>
+                        <div class="contacts-discord">
+                            <i class="fa-brands fa-discord"></i>
+                            <span>kimpintiau2013_41067</span>
+                        </div>
+                    </div>
+                </li>
+                <li class="contacts-item contacts-item--purple">
+                    <img src="./imgs/person3.jpg" alt="Nkwe" class="contacts-avatar">
+                    <h3 class="contacts-name">Nkwe</h3>
+                    <div class="contacts-links">
+                        <a href="https://t.me/nkkwwe" target="_blank" rel="noopener" class="contacts-link" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span data-i18n="contacts.telegram">Telegram</span>
+                        </a>
+                        <div class="contacts-discord">
+                            <i class="fa-brands fa-discord"></i>
+                            <span>nkkwe</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <a href="#hero" class="footer-logo">NKB</a>
+            <nav class="footer-nav">
+                <a href="#hero" class="footer-link" data-i18n="nav.home">Home</a>
+                <a href="#people" class="footer-link" data-i18n="footer.team">Team</a>
+                <a href="#contacts" class="footer-link" data-i18n="footer.contacts">Contacts</a>
+            </nav>
+            <p class="footer-copy" data-i18n="footer.copy">© 2025 NKB. by Nkwe</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/9a0165008b.js" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+
+@import url('./other/other.css');
+
+ /* Sections */
+
+@import url('./sections/header.css');
+@import url('./sections/hero.css');
+@import url('./sections/people.css');
+@import url('./sections/contacts.css');
+@import url('./sections/footer.css');

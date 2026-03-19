@@ -1,0 +1,329 @@
+header {
+    position: fixed;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background: rgba(5, 5, 7, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.he-container {
+    display: flex;
+    align-items: center;
+    max-width: 1440px;
+    width: 100%;
+    gap: 1rem;
+}
+
+/* Desktop: Logo (left) | Nav (center) | Lang (right) */
+.he-logo {
+    flex: 0 0 auto;
+}
+
+.he-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.he-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Hamburger - hidden on desktop */
+.he-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .he-burger:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
+
+@media (hover: none) {
+    .he-burger:active {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.he-burger-line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.he-burger[aria-expanded="true"] .he-burger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.he-burger[aria-expanded="true"] .he-burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.he-burger[aria-expanded="true"] .he-burger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.he-nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.he-nav-overlay--active {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.he-logo {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .he-logo:hover {
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+        transform: scale(1.02);
+    }
+}
+
+@media (hover: none) {
+    .he-logo {
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+    }
+}
+
+.he-nav-list {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.he-nav-link {
+    font-family: 'Exo 2', 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    padding: 0.4rem 0;
+    transition: all 0.3s ease;
+}
+
+.he-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.6);
+    transition: width 0.3s ease;
+}
+
+@media (hover: hover) {
+    .he-nav-link:hover {
+        color: #fff;
+    }
+
+    .he-nav-link:hover::after {
+        width: 100%;
+    }
+}
+
+@media (hover: none) {
+    .he-nav-link {
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .he-nav-link::after {
+        width: 100%;
+        opacity: 0.5;
+    }
+}
+
+.he-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .he-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+}
+
+@media (hover: none) {
+    .he-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .he-btn:active {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.he-btn-lang {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 1rem;
+}
+
+.he-btn-lang-text {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    header {
+        padding: 0.875rem 1.25rem;
+    }
+
+    .he-logo {
+        font-size: 1.5rem;
+    }
+
+    .he-nav-list {
+        gap: 1.5rem;
+    }
+
+    .he-nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile - hamburger menu */
+@media (max-width: 768px) {
+    .he-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(280px, 85vw);
+        height: 100vh;
+        padding: 5rem 2rem 2rem;
+        background: rgba(5, 5, 7, 0.98);
+        backdrop-filter: blur(20px);
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1002;
+    }
+
+    .he-nav--open {
+        transform: translateX(0);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .he-nav-list {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .he-nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .he-nav-link {
+        display: block;
+        padding: 1rem 0;
+        font-size: 1rem;
+    }
+
+    .he-right {
+        margin-left: auto;
+    }
+
+    .he-burger {
+        display: flex;
+    }
+
+    .he-nav-overlay {
+        display: block;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    header {
+        padding: 0.75rem 1rem;
+    }
+
+    .he-logo {
+        font-size: 1.35rem;
+        letter-spacing: 0.1em;
+    }
+
+    .he-burger {
+        width: 40px;
+        height: 40px;
+    }
+
+    .he-btn-lang {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 0.75rem;
+    }
+
+    .he-btn-lang-text {
+        font-size: 0.75rem;
+    }
+}

@@ -1,0 +1,245 @@
+/* People Section - matches night sky aesthetic with neon accents */
+
+.people {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    background: transparent;
+}
+
+.people-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.people-title {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.15em;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.people-subtitle {
+    font-family: 'Exo 2', 'Segoe UI', sans-serif;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.people-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+.people-item {
+    position: relative;
+    width: 280px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    /* Neon glow base */
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.people-item::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        rgba(255, 255, 255, 0.02) 50%, 
+        rgba(255, 255, 255, 0.1) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .people-item:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 
+            0 0 20px rgba(255, 255, 255, 0.08),
+            0 0 40px rgba(255, 255, 255, 0.04),
+            0 20px 40px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .people-item:hover::before {
+        opacity: 1;
+    }
+
+    .people-item:nth-child(1):hover {
+        box-shadow: 
+            0 0 25px rgba(200, 220, 255, 0.15),
+            0 0 50px rgba(200, 220, 255, 0.08),
+            0 20px 40px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        border-color: rgba(200, 220, 255, 0.2);
+    }
+
+    .people-item:nth-child(2):hover {
+        box-shadow: 
+            0 0 25px rgba(255, 220, 200, 0.15),
+            0 0 50px rgba(255, 220, 200, 0.08),
+            0 20px 40px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 220, 200, 0.2);
+    }
+
+    .people-item:nth-child(3):hover {
+        box-shadow: 
+            0 0 25px rgba(220, 200, 255, 0.15),
+            0 0 50px rgba(220, 200, 255, 0.08),
+            0 20px 40px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        border-color: rgba(220, 200, 255, 0.2);
+    }
+
+    .people-item:hover .people-img {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    }
+
+    .people-item:hover .people-name {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* Touch devices - permanent accent styling per card */
+@media (hover: none) {
+    .people-item {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .people-item:nth-child(1) {
+        box-shadow: 
+            0 0 15px rgba(200, 220, 255, 0.06),
+            0 0 0 1px rgba(200, 220, 255, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .people-item:nth-child(2) {
+        box-shadow: 
+            0 0 15px rgba(255, 220, 200, 0.06),
+            0 0 0 1px rgba(255, 220, 200, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .people-item:nth-child(3) {
+        box-shadow: 
+            0 0 15px rgba(220, 200, 255, 0.06),
+            0 0 0 1px rgba(220, 200, 255, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .people-img {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.06);
+    }
+
+    .people-name {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+}
+
+.people-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    transition: all 0.4s ease;
+}
+
+.people-name {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .people {
+        padding: 4rem 1.5rem;
+    }
+
+    .people-subtitle {
+        margin-bottom: 2.5rem;
+    }
+
+    .people-list {
+        gap: 1.5rem;
+    }
+
+    .people-item {
+        width: 260px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .people {
+        padding: 3rem 1rem;
+    }
+
+    .people-title {
+        letter-spacing: 0.1em;
+    }
+
+    .people-subtitle {
+        letter-spacing: 0.15em;
+        margin-bottom: 2rem;
+    }
+
+    .people-list {
+        gap: 1.25rem;
+    }
+
+    .people-item {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .people {
+        padding: 2.5rem 0.75rem;
+    }
+
+    .people-item {
+        padding: 1.25rem;
+    }
+
+    .people-name {
+        font-size: 1rem;
+    }
+}
